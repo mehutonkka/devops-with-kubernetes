@@ -12,10 +12,17 @@ spec:
       labels:
         app: ping-pong
     spec:
+      volumes:
+        - name: shared-storage
+          persistentVolumeClaim:
+            claimName: shared-pvc
       containers:
         - name: ping-pong
-          image: ping-pong:1.9
+          image: ping-pong:1.11.3
           imagePullPolicy: Never
           env:
             - name: PORT
               value: "3000"
+          volumeMounts:
+            - name: shared-storage
+              mountPath: /usr/src/app/shared-files
