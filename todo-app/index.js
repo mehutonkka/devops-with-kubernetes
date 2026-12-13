@@ -43,8 +43,16 @@ const server = http.createServer(async (req, res) => {
             <html>
                 <body>
                     <h1>todo app</h1>
-                    <img src="/image" />
+                    <img src="/image" width="200" />
+                    <br />
+                    <input type="text" maxlength="140" placeholder="Enter a new todo (max 140 characters)" />
+                    <button type="button">Send</button>
                     <p>todo listings</p>
+                    <ul>
+                        <li>do kubernetes course</li>
+                        <li>todo 2</li>
+                        <li>todo 3</li>
+                    </ul>
                 </body>
             </html>
         `);
